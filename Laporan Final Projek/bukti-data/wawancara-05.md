@@ -1,6 +1,6 @@
 # Ringkasan Wawancara [05]
 
-- **Tanggal:** 28-10-2026
+- **Tanggal:** 23-10-2026
 - **Responden (peran saja):** Dosen (R5)
 - **Pewawancara:** Putri Aulia Salsabila
 - **Layanan yang dibahas:** Pembukaan sesi dan koreksi presensi
