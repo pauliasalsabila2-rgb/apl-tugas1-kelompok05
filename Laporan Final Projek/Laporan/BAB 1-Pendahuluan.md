@@ -14,13 +14,13 @@ Bukti diperoleh melalui wawancara lima responden pada 26 dan 28 Oktober 2026. Id
 
 **Tabel 1.1. Ringkasan temuan wawancara**
 
-| Kode | Responden | Temuan Utama |
-|---|---|---|
-| R1 | Mahasiswa semester 5 | Halaman sering lambat pada menit awal kuliah; mengharapkan notifikasi dan riwayat yang langsung diperbarui. |
-| R2 | Staf Biro Akademik | Kehadiran menentukan kelayakan UAS; rekap tidak boleh ganda atau hilang. |
-| R3 | Mahasiswa semester 3 | Status di kelas kadang berbeda dengan rekap sehingga perlu verifikasi ke dosen. |
-| R4 | Mahasiswa baru | Halaman sering tertunda pada jam sibuk; membutuhkan indikator status otomatis. |
-| R5 | Dosen | Pembukaan sesi kadang terhambat jaringan; koreksi dilakukan manual dengan catatan. |
+| Responden | Temuan Utama |
+|---|---|
+| Mahasiswa semester 5 | Halaman sering lambat pada menit awal kuliah; mengharapkan notifikasi dan riwayat yang langsung diperbarui. |
+| Staf Biro Akademik | Kehadiran menentukan kelayakan UAS; rekap tidak boleh ganda atau hilang. |
+| Mahasiswa semester 3 | Status di kelas kadang berbeda dengan rekap sehingga perlu verifikasi ke dosen. |
+| Mahasiswa baru | Halaman sering tertunda pada jam sibuk; membutuhkan indikator status otomatis. |
+| Dosen | Pembukaan sesi kadang terhambat jaringan; koreksi dilakukan manual dengan catatan. |
 
 Temuan ini bersifat kualitatif. Besarnya keterlambatan dan jumlah pengguna serentak belum diukur, sehingga angka target pada dokumen ini merupakan usulan desain.
 
