@@ -1,6 +1,6 @@
 # Ringkasan Wawancara [01]
 
-- **Tanggal:** 26-10-2026
+- **Tanggal:** 23-10-2026
 - **Responden (peran saja):** Mahasiswa Aktif Semester 5 (R1)
 - **Pewawancara:** Putri Aulia Salsabila
 - **Layanan yang dibahas:** Presensi kuliah (absen mahasiswa)
