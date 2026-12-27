@@ -8,7 +8,7 @@ Pembagian tugas anggota kelompok dalam pengerjaan proyek Sistem Layanan Presensi
 |---|---|---|---|---|---:|
 | Putri Aulia Salsabila | `pauliasalsabila2-rgb` | Revisi kecil BAB 4 | Revisi 10 diagram | `wawancara-01`, `wawancara-03`, `wawancara-05` | 3 |
 | Annajhma Rasyid Sulaiman | `annajhmarasyid2005` | BAB 1 s.d. BAB 6 | 19 diagram | `ADR-001` s.d. `ADR-004`, `wawancara-02`, `wawancara-04` | 31 |
-| Deananda Hi. Muh Arfah | `DEANANDA HI. MUH ARFAH` (nama di commit) | - | - | `A-ADR-lengkap`, `B-Bukti-Studi-Kasus`, `C-Pembagian-tugas` | 3 |
+| Deananda Hi. Muh Arfah | `13020240258-ux` | - | - | `A-ADR-lengkap`, `B-Bukti-Studi-Kasus`, `C-Pembagian-tugas` | 3 |
 | A. Syawalia Zakira Fitri | `syawaliacawwax-ctrl` | - | - | `analisis-skenario-qa`, `atam-walkthrough`, `rencana-verifikasi-qa` | 3 |
 
 ## 2. Keterangan Pembagian Tugas
@@ -40,10 +40,10 @@ Setiap anggota kelompok memiliki tanggung jawab dalam penyusunan dokumentasi pro
 
 | Nama | Jumlah Kontribusi |
 |---|---:|
-| Pute | 11 |
-| Najma | 10 |
-| Dea | 10 |
-| Cawwa | 10 |
+| Putri Aulia Salsabila | 11 |
+| Annajhma Rasyid Sulaiman | 10 |
+| A. Syawalia Zakira Fitri | 10 |
+| Deananda Hi. Muh Arfah | 10 |
 | **Total** | **41** |
 
 Keterangan: rekapitulasi mengacu pada riwayat commit folder `Laporan Final Projek` per 27 Desember 2026. Satu diagram (`.drawio` dan `.png`) dihitung satu item. Revisi dan pembuatan struktur berkas tidak dihitung.
