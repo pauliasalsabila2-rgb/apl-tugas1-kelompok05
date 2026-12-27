@@ -6,10 +6,10 @@ Pembagian tugas anggota kelompok dalam pengerjaan proyek Sistem Layanan Presensi
 
 | Nama | BAB / Teks Utama | Diagram | File Lain | Jumlah |
 |---|---|---|---|---:|
-| Pute | BAB 4 | `fig-4-2`, `fig-4-4`, `fig-4-5`, `fig-4-6`, `fig-4-13`, `fig-4-14`, `fig-4-15` | `wawancara-01`, `wawancara-03`, `wawancara-05` | 11 |
-| Najma | BAB 1, BAB 2 | `fig-2-1`, `fig-4-1`, `fig-4-3`, `fig-4-10`, `fig-4-11` | `wawancara-02`, `wawancara-04`, `B-Bukti-Studi-Kasus` | 10 |
+| Putri Aulia Salsabila | BAB 4 | `fig-4-2`, `fig-4-4`, `fig-4-5`, `fig-4-6`, `fig-4-13`, `fig-4-14`, `fig-4-15` | `wawancara-01`, `wawancara-03`, `wawancara-05` | 11 |
+| Annnajhma Rasyid Sulaiman | BAB 1, BAB 2 | `fig-2-1`, `fig-4-1`, `fig-4-3`, `fig-4-10`, `fig-4-11` | `wawancara-02`, `wawancara-04`, `B-Bukti-Studi-Kasus` | 10 |
 | Dea | BAB 3 | `iterasi-1`, `iterasi-2`, `iterasi-3`, `fig-4-12` | `ADR-001` s.d. `ADR-004`, `A-ADR-lengkap` | 10 |
-| Cawwa | BAB 5, BAB 6 | `fig-4-7`, `fig-4-8`, `fig-4-9` | 3 file Evaluasi, `C-Pembagian-tugas`, file di folder `Hasil` | 10 |
+| A. Syawalia Zakira Fitri | BAB 5, BAB 6 | `fig-4-7`, `fig-4-8`, `fig-4-9` | 3 file Evaluasi, `C-Pembagian-tugas`, file di folder `Hasil` | 10 |
 
 ## 2. Keterangan Pembagian Tugas
 
