@@ -126,6 +126,7 @@ QA-02 dan QA-03 saling bertentangan: presensi *offline* dikirim setelah QR kedal
 | 6 | QA-04 | Aturan mudah diubah | Belum |
 
 ---
+![Gambar 2.1. Utility Tree Layanan Presensi Kuliah](../Diagram/utility.tree.drawio.png)
 
 ## Referensi Tambahan BAB II
 
