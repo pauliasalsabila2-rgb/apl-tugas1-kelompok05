@@ -1,7 +1,5 @@
 # Rencana Verifikasi Quality Attributes (QA)
 
-Dokumen ini menjadi rujukan tabel **Bukti dan hasil per skenario** pada **BAB V — 5.1** di `Laporan Final Project ADD 3.0`.
-
 ---
 
 ## Matriks Bukti dan Hasil per Skenario
