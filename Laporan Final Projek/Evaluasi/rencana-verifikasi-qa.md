@@ -1,7 +1,5 @@
 # Rencana Verifikasi Quality Attributes (QA)
 
----
-
 ## Matriks Bukti dan Hasil per Skenario
 
 | ID | Target | Metode & bukti | Skenario Uji | Hasil / status | Tindak lanjut |
