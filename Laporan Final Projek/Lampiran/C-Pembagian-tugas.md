@@ -4,21 +4,37 @@
 
 Pembagian tugas anggota kelompok dalam pengerjaan proyek Sistem Layanan Presensi Kuliah LMS KALAM dilakukan berdasarkan tanggung jawab masing-masing anggota, meliputi penyusunan bab, pembuatan diagram, serta pengerjaan file pendukung lainnya.
 
-| Nama | BAB / Teks Utama | Diagram | File Lain | Jumlah |
-|---|---|---|---|---:|
-| Putri Aulia Salsabila | BAB 4 | `fig-4-2`, `fig-4-4`, `fig-4-5`, `fig-4-6`, `fig-4-13`, `fig-4-14`, `fig-4-15` | `wawancara-01`, `wawancara-03`, `wawancara-05` | 11 |
-| Annnajhma Rasyid Sulaiman | BAB 1, BAB 2 | `fig-2-1`, `fig-4-1`, `fig-4-3`, `fig-4-10`, `fig-4-11` | `wawancara-02`, `wawancara-04`, `B-Bukti-Studi-Kasus` | 10 |
-| Dea | BAB 3 | `iterasi-1`, `iterasi-2`, `iterasi-3`, `fig-4-12` | `ADR-001` s.d. `ADR-004`, `A-ADR-lengkap` | 10 |
-| A. Syawalia Zakira Fitri | BAB 5, BAB 6 | `fig-4-7`, `fig-4-8`, `fig-4-9` | 3 file Evaluasi, `C-Pembagian-tugas`, file di folder `Hasil` | 10 |
+| Nama | Akun GitHub | BAB / Teks Utama | Diagram | File Lain | Jumlah |
+|---|---|---|---|---|---:|
+| Putri Aulia Salsabila | `pauliasalsabila2-rgb` | Revisi kecil BAB 4 | Revisi 10 diagram | `wawancara-01`, `wawancara-03`, `wawancara-05` | 3 |
+| Annajhma Rasyid Sulaiman | `annajhmarasyid2005` | BAB 1 s.d. BAB 6 | 19 diagram | `ADR-001` s.d. `ADR-004`, `wawancara-02`, `wawancara-04` | 31 |
+| Deananda Hi. Muh Arfah | `DEANANDA HI. MUH ARFAH` (nama di commit) | - | - | `A-ADR-lengkap`, `B-Bukti-Studi-Kasus`, `C-Pembagian-tugas` | 3 |
+| A. Syawalia Zakira Fitri | `syawaliacawwax-ctrl` | - | - | `analisis-skenario-qa`, `atam-walkthrough`, `rencana-verifikasi-qa` | 3 |
 
 ## 2. Keterangan Pembagian Tugas
 
 Setiap anggota kelompok memiliki tanggung jawab dalam penyusunan dokumentasi proyek, dengan rincian sebagai berikut:
 
-1. **Pute:** Bertanggung jawab menyusun BAB 4, membuat diagram yang berkaitan dengan BAB 4, serta mengerjakan beberapa file dokumentasi wawancara.
-2. **Najma:** Bertanggung jawab menyusun BAB 1 dan BAB 2, membuat diagram pendukung, serta mengerjakan dokumentasi wawancara dan bukti studi kasus.
-3. **Dea:** Bertanggung jawab menyusun BAB 3, membuat dokumentasi iterasi dan diagram, serta menyusun Architecture Decision Record (ADR).
-4. **Cawwa:** Bertanggung jawab menyusun BAB 5 dan BAB 6, membuat diagram pendukung, serta mengerjakan file evaluasi, dokumentasi pembagian tugas, dan file pada folder Hasil.
+1. ### Putri Aulia Salsabila (Pute)
+- Menyiapkan struktur folder dan berkas proyek.
+- Mengisi `wawancara-01`, `wawancara-03`, dan `wawancara-05`.
+- Mengisi BAB 4.
+- Membuat diagram Activity, Class, Component, Deployment, Package, Konteks, Arsitektur Perangkat Lunak, Gaya Arsitektur, Pola Arsitektur, dan Strategy.
+2. ### Annajhma Rasyid Sulaiman (Najma)
+- Menyusun BAB 1, BAB 2.
+- Menyusun `ADR-001` sampai `ADR-004`.
+- Mengisi `wawancara-02` dan `wawancara-04`.
+- Membuat diagram Use Case, Sequence, Activity, State Machine, Adapter, Facade, Iterasi 1-3, dan Utility Tree.
+3. ### Deananda Hi. Muh Arfah (Dea)
+- Menyusun BAB 3.
+- Menyusun lampiran `A-ADR-lengkap`.
+- Menyusun lampiran `B-Bukti-Studi-Kasus`.
+- Menyusun dokumen `C-Pembagian-tugas`.
+4. ### A. Syawalia Zakira Fitri (Cawwa)
+- Menyusun BAB 5, BAB 6.
+- Menyusun `analisis-skenario-qa`.
+- Menyusun `atam-walkthrough`.
+- Menyusun `rencana-verifikasi-qa`.
 
 ## 3. Rekapitulasi Kontribusi
 
@@ -30,6 +46,7 @@ Setiap anggota kelompok memiliki tanggung jawab dalam penyusunan dokumentasi pro
 | Cawwa | 10 |
 | **Total** | **41** |
 
-## 4. Penutup
+Keterangan: rekapitulasi mengacu pada riwayat commit folder `Laporan Final Projek` per 27 Desember 2026. Satu diagram (`.drawio` dan `.png`) dihitung satu item. Revisi dan pembuatan struktur berkas tidak dihitung.
 
+## 4. Penutup
 Pembagian tugas ini dibuat sebagai bentuk dokumentasi kontribusi setiap anggota kelompok selama proses pengerjaan proyek. Setiap anggota bertanggung jawab terhadap tugas yang telah dikerjakan dan turut berpartisipasi dalam penyelesaian proyek secara keseluruhan.
