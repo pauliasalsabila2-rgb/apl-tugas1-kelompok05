@@ -115,10 +115,4 @@ Pendekatan ini mendukung pemeliharaan dan perubahan kebijakan. Namun, batas tang
 
 ### 4. Kesimpulan Analisis QA
 
-Berdasarkan empat skenario QA, lima ringkasan wawancara, dan keputusan ADR-001 sampai ADR-004, rancangan Layanan Presensi Kuliah telah mempertimbangkan kebutuhan kinerja, keandalan, keamanan, dan kemudahan pemeliharaan.
-
-ADR-001 mendukung modularitas dan integrasi SIAKAD. ADR-002 mendukung pembatasan hak akses dan pencatatan aktivitas. ADR-003 mendukung validasi serta keandalan proses presensi. ADR-004 mendukung pembagian beban aplikasi.
-
-Activity Diagram Presensi Gambar 4.8 memberikan gambaran alur penanganan koneksi, validasi data, dan verifikasi presensi.
-
-Meskipun demikian, pencapaian target kualitas belum dapat dipastikan karena pengujian langsung terhadap implementasi belum dilakukan.
+Berdasarkan empat skenario QA, rancangan Layanan Presensi Kuliah telah mempertimbangkan aspek kinerja, keandalan, keamanan, dan kemudahan pemeliharaan. Keputusan ADR-001 sampai ADR-004 mendukung pemenuhan kebutuhan kualitas tersebut. Namun, kesesuaiannya masih perlu dibuktikan melalui pengujian langsung terhadap sistem.
