@@ -52,4 +52,3 @@ Hasil evaluasi ATAM menunjukkan bahwa rancangan arsitektur yang dipilih telah me
 
 Namun, masih terdapat risiko pada kapasitas database, kestabilan jaringan, akurasi GPS, serta integrasi SIAKAD. Oleh karena itu, diperlukan pengujian lebih lanjut untuk memastikan bahwa keputusan arsitektur dapat memenuhi target kualitas yang telah ditentukan.
 
-**Catatan:** Hasil evaluasi ini merupakan analisis desain, bukan hasil pengujian implementasi.
