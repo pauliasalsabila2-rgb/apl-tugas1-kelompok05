@@ -4,11 +4,7 @@
 
 ### 1. Tujuan Verifikasi
 
-Rencana verifikasi QA disusun untuk menentukan metode pengujian yang diperlukan guna memastikan rancangan Layanan Presensi Kuliah memenuhi kebutuhan kualitas yang telah ditetapkan.
-
-Verifikasi dilakukan berdasarkan empat skenario QA, keputusan ADR-001 sampai ADR-004, serta Activity Diagram Presensi Gambar 4.8.
-
-Pengujian mencakup kinerja, keandalan, keamanan, dan kemudahan pemeliharaan.
+Verifikasi QA bertujuan untuk mengetahui kesesuaian rancangan Layanan Presensi Kuliah dengan kebutuhan kualitas sistem melalui pengujian kinerja, keandalan, keamanan, dan kemudahan pemeliharaan. Pengujian mengacu pada empat skenario QA dan ADR-001 sampai ADR-004.
 
 ### 2. Daftar Rencana Verifikasi
 
