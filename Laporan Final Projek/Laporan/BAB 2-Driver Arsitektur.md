@@ -64,23 +64,6 @@ Nama atribut mengacu pada ISO/IEC 25010:2023 [3]. Skenario disusun dalam enam ba
 | **Respons** | Aturan diubah dan diuji tanpa mengganggu modul lain |
 | **Ukuran respons** | Maksimal 1 modul berubah; selesai ≤ 1 hari kerja |
 
-### Utility Tree
-
-```mermaid
-flowchart LR
-    U[Utility Presensi Kuliah]
-    U --> P[Efisiensi Kinerja]
-    U --> R[Keandalan]
-    U --> S[Keamanan]
-    U --> M[Pemeliharaan]
-    P --> P1[Waktu respons] --> Q1["QA-01 (H,H)"]
-    R --> R1[Toleransi kegagalan] --> Q2["QA-02 (H,H)"]
-    S --> S1[Integritas] --> Q3["QA-03 (H,H)"]
-    M --> M1[Modifiabilitas] --> Q4["QA-04 (M,M)"]
-```
-
-**Gambar 2.1.** Utility tree. Format nilai: (kepentingan bisnis, kesulitan teknis); H = tinggi, M = sedang.
-
 **Tabel 2.2. Prioritas atribut kualitas**
 
 | ID | Nilai | Alasan |
