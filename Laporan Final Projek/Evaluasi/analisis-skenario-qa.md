@@ -1,7 +1,5 @@
 # Analisis Skenario Quality Attributes (QA)
 
-Dokumen ini merupakan artefak pendukung untuk **BAB V — 5.1 Evaluasi arsitektur (ATAM/SAAM)** pada `Laporan Final Project ADD 3.0`. Isinya memetakan skenario atribut kualitas (**QA-01 s.d. QA-04**) terhadap keputusan arsitektur (**ADR-001 s.d. ADR-004**) serta temuan wawancara lapangan (**R1–R5**).
-
 ---
 
 ## Ringkasan Skenario QA
