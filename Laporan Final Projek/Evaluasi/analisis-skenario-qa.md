@@ -4,7 +4,7 @@
 
 ### 1. Tujuan Evaluasi
 
-Analisis skenario Quality Attribute (QA) dilakukan untuk menilai kesesuaian rancangan arsitektur Layanan Presensi Kuliah terhadap kebutuhan kualitas sistem. Evaluasi didasarkan pada empat keputusan Architecture Decision Record (ADR-001 sampai ADR-004), lima ringkasan wawancara, serta Activity Diagram Presensi pada Gambar 4.8.
+Analisis skenario Quality Attribute (QA) dilakukan untuk menilai kesesuaian rancangan arsitektur Layanan Presensi Kuliah terhadap kebutuhan kualitas sistem. Evaluasi didasarkan pada empat keputusan Architecture Decision Record (ADR-001 sampai ADR-004), lima ringkasan wawancara, serta Activity Diagram Presensi
 
 Aspek kualitas yang dianalisis meliputi kinerja, keandalan, keamanan, dan kemudahan pemeliharaan.
 
