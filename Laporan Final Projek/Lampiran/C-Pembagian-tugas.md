@@ -46,7 +46,7 @@ Setiap anggota kelompok memiliki tanggung jawab dalam penyusunan dokumentasi pro
 | Deananda Hi. Muh Arfah | 10 |
 | **Total** | **41** |
 
-Keterangan: rekapitulasi mengacu pada riwayat commit folder `Laporan Final Projek` per 27 Desember 2026. Satu diagram (`.drawio` dan `.png`) dihitung satu item. Revisi dan pembuatan struktur berkas tidak dihitung.
+Keterangan: rekapitulasi mengacu pada riwayat commit folder `Laporan Final Projek` per 27 Desember 2026. Satu diagram (`.drawio` dan `.png`) dihitung satu item.
 
 ## 4. Penutup
 Pembagian tugas ini dibuat sebagai bentuk dokumentasi kontribusi setiap anggota kelompok selama proses pengerjaan proyek. Setiap anggota bertanggung jawab terhadap tugas yang telah dikerjakan dan turut berpartisipasi dalam penyelesaian proyek secara keseluruhan.
