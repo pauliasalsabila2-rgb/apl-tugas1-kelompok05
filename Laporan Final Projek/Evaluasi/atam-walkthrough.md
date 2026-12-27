@@ -1,76 +1,95 @@
-# ATAM Walkthrough — Layanan Presensi Kuliah (Smart Campus UMI / LMS KALAM)
 
-## 5.1 Metadata Evaluasi (ATAM)
+# ATAM Walkthrough
+## Layanan Presensi Kuliah – Smart Campus UMI (KALAM)
 
-| Aspek | Isian |
+### 1. Metadata Evaluasi (ATAM)
+
+| Aspek | Keterangan |
 |---|---|
-| **Metode dan alasan** | ATAM Walkthrough sederhana untuk mengevaluasi keputusan arsitektur, risiko, dan trade-off berdasarkan atribut kualitas sistem. |
-| **Ruang lingkup** | Evaluasi ADR-001 sampai ADR-004 dan skenario QA-01 sampai QA-04 pada layanan presensi kuliah. |
-| **Peserta / tanggal** | Tim Kelompok 05. Wawancara dilakukan pada 23–26 Oktober 2026 dan evaluasi arsitektur dilakukan pada Desember 2026. |
-| **Sumber evaluasi** | ADR-001 sampai ADR-004, skenario QA-01 sampai QA-04, serta ringkasan wawancara responden R1–R5. |
-| **Objek evaluasi** | Rancangan layanan presensi kuliah yang digunakan dalam lingkungan LMS KALAM. |
+| Metode dan alasan | Walkthrough ATAM sederhana untuk mengevaluasi trade-off, sensitivitas, risiko, dan non-risiko pada keputusan arsitektur. |
+| Ruang lingkup | ADR-001, ADR-002, ADR-003, ADR-004, empat skenario QA, lima ringkasan wawancara, dan Activity Diagram Presensi. |
+| Peserta | Tim penyusun dan pengembang proyek. |
+| Tanggal | 27-12-2026 |
+| Artefak evaluasi | Dokumen ADR, ringkasan wawancara, skenario QA, dan Activity Diagram Gambar 4.8. |
 
-### Analisis Skenario
+### 2. Tujuan Walkthrough
 
-| Skenario | Pendekatan Arsitektur | Sensitivitas / Trade-off | Risiko / Non-risiko |
+Walkthrough ATAM dilakukan untuk mengetahui apakah keputusan arsitektur yang telah dipilih sesuai dengan kebutuhan kualitas sistem.
+
+Evaluasi difokuskan pada hubungan antara keputusan arsitektur dengan empat atribut kualitas, yaitu kinerja, keandalan, keamanan, dan kemudahan pemeliharaan.
+
+### 3. Analisis Sensitivitas, Trade-off, Risiko, dan Non-Risiko
+
+| ID | Keputusan Arsitektur | Sensitivitas | Trade-off | Risiko | Non-Risiko |
+|---|---|---|---|---|---|
+| ADR-001 | Modular monolith berlapis, adapter SIAKAD, dan Strategy. | Batas modul dan pemisahan aturan presensi. | Pemeliharaan lebih mudah, tetapi kontrak antarmodul harus dijaga. | Ketergantungan antarmodul dapat meningkat jika pemisahan tidak konsisten. | Perubahan akses SIAKAD dapat diisolasi melalui adapter. |
+| ADR-002 | RBAC di server dan jejak audit. | Pemeriksaan peran, kepemilikan data, dan pencatatan koreksi. | Keamanan meningkat, tetapi membutuhkan pemeriksaan dan penyimpanan tambahan. | Kesalahan pengaturan hak akses dapat memberikan akses yang tidak sesuai. | Pemeriksaan server tidak bergantung pada tampilan aplikasi. |
+| ADR-003 | QR dinamis, geofencing, dan pengiriman idempotent. | Masa berlaku QR, radius lokasi, dan ID permintaan unik. | Keamanan dan keandalan meningkat, tetapi proses validasi lebih kompleks. | GPS tidak akurat dan QR kedaluwarsa ketika jaringan terganggu. | ID permintaan unik membantu mencegah pencatatan ganda jika diterapkan dengan benar. |
+| ADR-004 | Dua instance aplikasi, load balancer, cache, dan antrean. | Kapasitas instance, koneksi database, dan distribusi beban. | Kinerja dapat meningkat, tetapi pengelolaan infrastruktur lebih rumit. | Database atau load balancer dapat menjadi titik kegagalan. | Proses notifikasi dan rekap tidak harus menunggu proses presensi selesai. |
+
+### 4. Analisis Berdasarkan Skenario QA
+
+#### QA-01: Kinerja
+
+ADR-004 menggunakan dua instance aplikasi di belakang load balancer untuk membagi beban permintaan. Cache digunakan untuk mengurangi akses berulang, sedangkan antrean digunakan untuk memproses notifikasi dan rekap secara terpisah.
+
+**Hasil evaluasi:** Pendekatan tersebut sesuai dengan kebutuhan kinerja yang ditemukan pada wawancara R1 dan R4. Namun, kapasitas database dan infrastruktur tetap menjadi faktor penentu pencapaian target 3.000 pengguna bersamaan dengan 95% waktu respons kurang dari 2 detik.
+
+#### QA-02: Keandalan
+
+ADR-003 menggunakan ID permintaan unik untuk mendukung pengiriman idempotent. Activity Diagram Gambar 4.8 memperlihatkan penyimpanan sementara ketika jaringan terputus, pengiriman setelah koneksi tersedia, pemeriksaan data yang sudah tercatat, dan verifikasi dosen.
+
+**Hasil evaluasi:** Rancangan telah mempertimbangkan gangguan jaringan dan pencegahan pencatatan ganda. Namun, permintaan tertunda tetap perlu mengikuti aturan validasi QR dan verifikasi dosen.
+
+#### QA-03: Keamanan
+
+ADR-002 menggunakan RBAC dan jejak audit. ADR-003 menggunakan QR dinamis selama 5 detik dan geofencing dengan radius maksimal 15 meter.
+
+Activity Diagram Gambar 4.8 juga menunjukkan pemeriksaan token, peserta kelas, waktu, dan lokasi.
+
+**Hasil evaluasi:** Keputusan arsitektur mendukung perlindungan data presensi. Namun, ketidakakuratan GPS dan kemungkinan manipulasi lokasi masih menjadi risiko yang perlu diperhatikan.
+
+#### QA-04: Kemudahan Pemeliharaan
+
+ADR-001 menggunakan modular monolith berlapis, adapter SIAKAD, dan pola Strategy untuk memisahkan akses data dan aturan presensi.
+
+**Hasil evaluasi:** Pendekatan tersebut mendukung perubahan aturan dan pemeliharaan aplikasi. Namun, konsistensi antarmuka dan batas tanggung jawab setiap modul harus dijaga.
+
+### 5. Daftar Risiko dan Rencana Mitigasi
+
+| ID | Risiko | Dampak Potensial | Rencana Mitigasi |
 |---|---|---|---|
-| **QA-01** (Beban puncak awal kuliah) | Dua instance aplikasi di belakang load balancer, cache, dan antrean asinkron (ADR-004). | Trade-off: pembaruan rekap dapat tertunda. Sensitivitas: kapasitas aplikasi, database, dan load balancer. | Risiko: load balancer atau database dapat menjadi titik kegagalan apabila tidak memiliki mekanisme cadangan. |
-| **QA-02** (Gangguan jaringan dan pengiriman ulang) | ID permintaan unik (idempotency key) dan mekanisme verifikasi presensi tertunda (ADR-003). | Trade-off: proses pengiriman dan verifikasi menjadi lebih kompleks. Sensitivitas: pengelolaan status permintaan dan sinkronisasi data. | Risiko: antrean verifikasi dosen dapat menumpuk. |
-| **QA-03** (Keamanan dan pencegahan kecurangan) | Pembatasan hak akses dan pencatatan aktivitas (ADR-002), QR dinamis serta geofencing (ADR-003). | Trade-off: proses validasi bertambah. Sensitivitas: akurasi GPS dan masa berlaku QR. | Risiko: penggunaan lokasi palsu dan ketidakakuratan GPS di dalam gedung. |
-| **QA-04** (Kemudahan modifikasi aturan presensi) | Arsitektur modular monolith berlapis, pola Strategy, dan Adapter (ADR-001). | Trade-off: seluruh aplikasi tetap dikelola dan dirilis bersama. Sensitivitas: pemisahan tanggung jawab dan batas antarmodul. | Risiko: perubahan satu modul dapat memengaruhi modul lain apabila pemisahan tidak diterapkan secara konsisten. |
+| R-01 | Database mengalami beban berlebihan. | Waktu respons meningkat dan permintaan dapat gagal. | Optimasi query dan pengelolaan koneksi database. |
+| R-02 | QR kedaluwarsa ketika jaringan terganggu. | Presensi tertunda memerlukan verifikasi dosen. | Pengiriman idempotent dan pemeriksaan ulang aturan sesi presensi. |
+| R-03 | GPS tidak akurat atau dimanipulasi. | Validasi lokasi dapat menghasilkan keputusan yang tidak tepat. | Pemeriksaan lokasi dan verifikasi dosen untuk kasus yang meragukan. |
+| R-04 | Hak akses tidak dikonfigurasi dengan benar. | Pengguna dapat mengakses data yang bukan kewenangannya. | Pemeriksaan peran dan kepemilikan data di server. |
+| R-05 | Ketergantungan antarmodul meningkat. | Perubahan satu modul dapat memengaruhi modul lainnya. | Menjaga pemisahan modul dan kontrak antarmuka. |
+| R-06 | Gangguan integrasi dengan SIAKAD. | Data akademik tidak dapat diakses atau disinkronkan. | Menggunakan adapter dan mekanisme penanganan kesalahan integrasi. |
 
-> **Keterbatasan evaluasi dan mitigasi risiko:** Evaluasi ini dilakukan melalui walkthrough dokumen keputusan arsitektur dan hasil wawancara R1–R5. Pengujian langsung terhadap performa, keamanan, dan ketahanan sistem belum dilakukan. Mitigasi yang direncanakan meliputi pengujian beban, pemeriksaan hak akses, pencatatan aktivitas, serta pengujian pengiriman ulang data presensi.
+### 6. Prioritas Perhatian Hasil ATAM
 
----
+Berdasarkan hasil evaluasi, terdapat tiga hal yang perlu menjadi perhatian utama:
 
-## 5.2 Ringkasan Keputusan Arsitektur (ADR)
+1. **Keandalan data presensi:** Pengiriman ulang harus mencegah data ganda dan tetap mengikuti aturan validasi QR.
+2. **Kinerja aplikasi:** Kapasitas database perlu diperhatikan agar pembagian beban melalui dua instance dapat memberikan hasil yang sesuai target.
+3. **Keamanan presensi:** Validasi akses, token, waktu, dan lokasi harus dilakukan secara konsisten.
 
-| Aspek | ADR-001 | ADR-002 | ADR-003 | ADR-004 |
-|---|---|---|---|---|
-| **Judul** | Modular Monolith Berlapis dengan Adapter | RBAC dan Jejak Audit | QR Dinamis, Geofencing, dan Pengiriman Idempotent | Replika Aplikasi, Cache, dan Antrean |
-| **Status** | Diusulkan | Diusulkan | Diusulkan | Diusulkan |
-| **Konteks** | Kebutuhan pemisahan modul dan kemudahan perubahan aturan presensi. | Kebutuhan pembatasan akses dan pencatatan perubahan data presensi. | Kebutuhan keamanan presensi dan ketahanan terhadap gangguan jaringan. | Kebutuhan menangani peningkatan akses pada awal perkuliahan. |
-| **Keputusan** | Menggunakan arsitektur modular monolith berlapis dengan pola Strategy dan Adapter. | Menggunakan pembatasan akses berdasarkan peran dan pencatatan aktivitas koreksi. | Menggunakan QR dinamis 5 detik, geofencing radius 15 meter, dan ID permintaan unik. | Menggunakan dua instance aplikasi, load balancer, cache, dan antrean asinkron. |
-| **Fokus Evaluasi** | Kemudahan pemeliharaan dan perubahan aturan presensi. | Keamanan dan keterlacakan data. | Keamanan dan keandalan proses presensi. | Performa dan skalabilitas sistem. |
+### 7. Kesimpulan ATAM Walkthrough
 
----
+Berdasarkan walkthrough ATAM, rancangan arsitektur Layanan Presensi Kuliah telah mempertimbangkan kebutuhan kualitas sistem melalui empat keputusan ADR.
 
-## 5.3 Pelacakan Driver ke Keputusan Arsitektur
+ADR-001 mendukung modularitas dan pemeliharaan. ADR-002 mendukung keamanan data melalui RBAC dan jejak audit. ADR-003 mendukung keandalan serta validasi presensi. ADR-004 mendukung pembagian beban aplikasi dan pemrosesan terpisah.
 
-| Driver | Sumber | Keputusan / ADR | Evaluasi / Status |
-|---|---|---|---|
-| **QA-01** | Wawancara R1 dan R4 | ADR-004 | Strategi pembagian beban telah dirancang, tetapi perlu verifikasi melalui load testing. |
-| **QA-02** | Wawancara R5 | ADR-003 | Mekanisme pengiriman ulang dan verifikasi tertunda telah dirancang, tetapi perlu pengujian gangguan jaringan. |
-| **QA-03** | Kebutuhan keamanan sistem | ADR-002 dan ADR-003 | Strategi pembatasan akses, QR, dan geofencing telah dirancang, tetapi perlu pengujian keamanan. |
-| **QA-04** | Kebutuhan pemeliharaan sistem | ADR-001 | Pemisahan modul dan aturan presensi telah dirancang, tetapi perlu pemeriksaan struktur implementasi. |
-| **CRN-01 dan CRN-02** | Kebutuhan pembatasan akses dan pencatatan perubahan | ADR-002 | Perlu verifikasi hak akses dan audit log. |
-| **CRN-03** | Kebutuhan pencegahan data ganda | ADR-003 | Perlu pengujian mekanisme idempotency saat terjadi pengiriman ulang. |
+Hasil evaluasi menunjukkan adanya trade-off antara kinerja, keamanan, keandalan, dan kompleksitas pengelolaan sistem.
 
----
+Risiko utama yang ditemukan meliputi beban database, gangguan jaringan, ketepatan GPS, pengaturan hak akses, dan integrasi SIAKAD.
 
-## 5.4 Temuan dan Rekomendasi Evaluasi
+Dengan demikian, rancangan dinilai telah memiliki pendekatan untuk menangani kebutuhan kualitas tersebut, tetapi pencapaian target masih memerlukan pembuktian melalui pengujian teknis.
 
-Berdasarkan walkthrough terhadap keputusan arsitektur dan skenario kualitas, diperoleh beberapa temuan berikut:
+### 8. Keterbatasan Evaluasi
 
-1. **Performa:** Penggunaan load balancer, cache, dan antrean asinkron dapat membantu mengurangi beban aplikasi ketika banyak mahasiswa melakukan presensi secara bersamaan. Namun, kapasitas infrastruktur perlu diuji.
-2. **Keandalan:** Penggunaan ID permintaan unik dapat membantu mencegah pencatatan presensi ganda ketika terjadi pengiriman ulang akibat gangguan jaringan.
-3. **Keamanan:** Penerapan RBAC, audit log, QR dinamis, dan geofencing dapat membantu mengurangi risiko akses tidak sah dan kecurangan presensi.
-4. **Kemudahan Modifikasi:** Pemisahan modul dan penggunaan pola Strategy dapat membantu proses perubahan aturan presensi tanpa harus mengubah seluruh bagian aplikasi.
+Evaluasi ATAM dilakukan melalui walkthrough berdasarkan empat ADR, lima ringkasan wawancara, skenario QA, dan Activity Diagram Presensi Gambar 4.8.
 
-Rekomendasi tindak lanjut:
+Evaluasi belum dilakukan melalui pengujian langsung pada sistem yang berjalan. Belum tersedia hasil pengukuran beban, simulasi gangguan jaringan, maupun pengujian keamanan secara langsung.
 
-- Melakukan load testing untuk mengukur kemampuan sistem menangani akses bersamaan.
-- Melakukan pengujian pengiriman ulang ketika jaringan terputus.
-- Memeriksa pembatasan hak akses dan pencatatan aktivitas koreksi.
-- Menguji validasi QR dinamis dan geofencing.
-- Meninjau pemisahan modul untuk memastikan perubahan aturan presensi tidak mengganggu bagian lainnya.
-
----
-
-## 5.5 Kesimpulan
-
-Berdasarkan hasil ATAM Walkthrough, rancangan Layanan Presensi Kuliah pada lingkungan LMS KALAM telah mempertimbangkan empat atribut kualitas utama, yaitu performa, keandalan, keamanan, dan kemudahan modifikasi.
-
-Keputusan arsitektur ADR-001 sampai ADR-004 memberikan pendekatan untuk menangani kebutuhan tersebut. Meskipun demikian, setiap keputusan masih memiliki risiko dan memerlukan verifikasi lebih lanjut.
-
-Evaluasi ini merupakan penilaian konseptual terhadap rancangan arsitektur berdasarkan dokumen ADR dan hasil wawancara R1–R5. Hasilnya belum dapat dianggap sebagai bukti keberhasilan implementasi karena pengujian teknis secara langsung belum dilakukan.
+Oleh karena itu, risiko dan trade-off yang diidentifikasi merupakan hasil analisis rancangan dan masih perlu diverifikasi pada tahap implementasi.
