@@ -1,6 +1,6 @@
 # BAB IV
 
-<!-- Penanggung jawab: [Putri Aulia Salsabila] -->
+<!-- Penanggung Jawab: [Putri Aulia Salsabila] -->
 
 # Desain arsitektur dan views
 
