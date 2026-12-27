@@ -1,7 +1,5 @@
 # Analisis Skenario Quality Attributes (QA)
 
-Dokumen ini merupakan artefak pendukung untuk **BAB V — Evaluasi Arsitektur (ATAM/SAAM)** pada proyek Layanan Presensi Kuliah. Dokumen ini memetakan skenario atribut kualitas (QA-01 sampai QA-04) terhadap keputusan arsitektur (ADR-001 sampai ADR-004) dan hasil wawancara pengguna (R1–R5).
-
 ## 1. Ringkasan Skenario QA
 
 | ID | Atribut Kualitas | Sumber Skenario | ADR Terkait | Ringkasan Strategi |
