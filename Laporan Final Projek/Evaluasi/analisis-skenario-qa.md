@@ -1,87 +1,124 @@
-# Analisis Skenario Quality Attributes (QA)
 
-## 1. Ringkasan Skenario QA
+# Analisis Skenario QA
+## Layanan Presensi Kuliah – Smart Campus UMI (KALAM)
 
-| ID | Atribut Kualitas | Sumber Skenario | ADR Terkait | Ringkasan Strategi |
+### 1. Tujuan Evaluasi
+
+Analisis skenario Quality Attribute (QA) dilakukan untuk menilai kesesuaian rancangan arsitektur Layanan Presensi Kuliah terhadap kebutuhan kualitas sistem. Evaluasi didasarkan pada empat keputusan Architecture Decision Record (ADR-001 sampai ADR-004), lima ringkasan wawancara, serta Activity Diagram Presensi pada Gambar 4.8.
+
+Aspek kualitas yang dianalisis meliputi kinerja, keandalan, keamanan, dan kemudahan pemeliharaan.
+
+Evaluasi ini merupakan analisis terhadap rancangan arsitektur dan belum menjadi bukti keberhasilan pengujian implementasi.
+
+### 2. Daftar Skenario QA
+
+| ID | Atribut Kualitas | Sumber Kebutuhan | Skenario | Target |
 |---|---|---|---|---|
-| QA-01 | Performa / Skalabilitas | R1 dan R4 | ADR-004 | Dua instance aplikasi, load balancer, cache, dan antrean asinkron. |
-| QA-02 | Keandalan / Ketahanan | R5 | ADR-003 | ID permintaan unik untuk mencegah data presensi ganda dan mekanisme verifikasi ketika jaringan terganggu. |
-| QA-03 | Keamanan / Anti-kecurangan | Kebutuhan keamanan sistem | ADR-002 dan ADR-003 | Pembatasan hak akses, QR dinamis, dan geofencing. |
-| QA-04 | Kemudahan Modifikasi | Kebutuhan perubahan aturan presensi | ADR-001 | Pemisahan aturan presensi menggunakan pola Strategy dan pemisahan akses sistem melalui Adapter. |
+| QA-01 | Kinerja (Performance) | Wawancara R1 dan R4 | Banyak mahasiswa mengakses layanan presensi secara bersamaan pada awal perkuliahan. | 3.000 pengguna bersamaan dengan 95% waktu respons kurang dari 2 detik. |
+| QA-02 | Keandalan (Reliability) | Wawancara R3 dan R5 | Mahasiswa mengalami gangguan jaringan ketika mengirimkan data presensi. | Pengiriman ulang tidak menghasilkan data presensi ganda dan data yang telah dikonfirmasi tetap konsisten. |
+| QA-03 | Keamanan (Security) | Wawancara R2 dan R5 | Pengguna mencoba melakukan presensi menggunakan QR tidak valid, lokasi di luar area, atau mengakses data yang bukan haknya. | QR berlaku 5 detik, radius geofencing maksimal 15 meter, serta akses tidak sah ditolak. |
+| QA-04 | Kemudahan Pemeliharaan (Maintainability) | Kebutuhan perubahan aturan presensi | Pengembang perlu mengubah aturan presensi tanpa mengubah seluruh modul sistem. | Perubahan aturan dapat dilakukan melalui pola Strategy dan pemisahan modul. |
 
-## 2. Rincian Analisis per Skenario
+### 3. Analisis Skenario QA
 
-### QA-01: Performa Saat Beban Puncak Awal Jam Kuliah
+#### 3.1 QA-01: Kinerja (Performance)
 
-- **Sumber:** Mahasiswa Semester 5 (R1) dan Mahasiswa Baru (R4) menyampaikan bahwa sistem mengalami perlambatan ketika banyak mahasiswa mengakses presensi pada awal perkuliahan.
-- **Stimulus:** Terjadi peningkatan permintaan presensi secara bersamaan ketika sesi perkuliahan dimulai.
-- **Artefak:** Aplikasi presensi, load balancer, cache, dan worker antrean.
-- **Lingkungan:** Jam sibuk perkuliahan dengan keterbatasan infrastruktur dan tanpa penambahan server fisik baru.
-- **Respons Arsitektur:**
-  - Menjalankan dua instance aplikasi di belakang load balancer untuk membagi permintaan pengguna (ADR-004).
-  - Memanfaatkan cache untuk mengurangi pembacaan data berulang.
-  - Menggunakan antrean asinkron untuk memproses notifikasi dan rekap agar proses pencatatan presensi tidak terhambat.
-- **Catatan Risiko:**
-  - Pembaruan rekap dapat mengalami keterlambatan karena proses asinkron.
-  - Load balancer dan basis data masih berpotensi menjadi titik kegagalan tunggal apabila tidak memiliki mekanisme cadangan.
-  - Kemampuan dua instance aplikasi tetap bergantung pada kapasitas infrastruktur yang tersedia.
+**Sumber kebutuhan:** Wawancara R1 dan R4.
 
-### QA-02: Ketahanan Terhadap Gangguan Jaringan
+**Stimulus:** Banyak mahasiswa membuka layanan presensi secara bersamaan pada menit awal perkuliahan.
 
-- **Sumber:** Dosen (R5) menyampaikan bahwa proses pembukaan sesi dan presensi mahasiswa dapat terhambat ketika jaringan di lingkungan perkuliahan tidak stabil.
-- **Stimulus:** Koneksi internet perangkat mahasiswa terputus atau mengalami timeout ketika mengirimkan data presensi.
-- **Artefak:** Aplikasi presensi dan layanan pencatatan presensi pada server.
-- **Lingkungan:** Kondisi jaringan internet yang tidak stabil di lingkungan perkuliahan.
-- **Respons Arsitektur:**
-  - Setiap permintaan presensi menggunakan ID unik (idempotency key) agar pengiriman ulang tidak menghasilkan data presensi ganda (ADR-003).
-  - Presensi yang terlambat diterima setelah QR kedaluwarsa dapat diberikan status menunggu verifikasi dosen sesuai rancangan.
-  - Sistem perlu mencatat status permintaan agar proses pemeriksaan dapat dilakukan ketika koneksi kembali normal.
-- **Catatan Risiko:**
-  - Dosen perlu melakukan pemeriksaan terhadap presensi yang berstatus menunggu verifikasi.
-  - Mekanisme pengiriman ulang harus memastikan data tidak tercatat lebih dari satu kali.
+**Lingkungan:** Sistem digunakan pada jam perkuliahan dengan target beban 3.000 pengguna bersamaan.
 
-### QA-03: Keamanan dan Pencegahan Kecurangan Presensi
+**Artefak:** Aplikasi presensi, dua instance aplikasi, load balancer, cache, antrean, dan PostgreSQL SIAKAD.
 
-- **Sumber:** Kebutuhan keamanan dan pencegahan kecurangan dalam proses presensi.
-- **Stimulus:** Pengguna mencoba melakukan presensi tanpa memenuhi ketentuan, seperti menggunakan QR yang sudah kedaluwarsa, berada di luar lokasi perkuliahan, atau mengakses fitur yang bukan haknya.
-- **Artefak:** Modul autentikasi, pengaturan hak akses, validasi QR, dan geofencing.
-- **Lingkungan:** Proses presensi mahasiswa selama kegiatan perkuliahan berlangsung.
-- **Respons Arsitektur:**
-  - Hak akses dibatasi berdasarkan peran pengguna, seperti mahasiswa, dosen, dan admin (ADR-002).
-  - QR menggunakan kode dinamis dengan masa berlaku 5 detik (ADR-003).
-  - Lokasi perangkat diperiksa berdasarkan radius 15 meter dari lokasi perkuliahan (ADR-003).
-  - Setiap perubahan data presensi dicatat agar aktivitas pengguna dapat ditelusuri (ADR-002).
-- **Catatan Risiko:**
-  - Akurasi GPS di dalam gedung dapat menurun.
-  - Penggunaan lokasi palsu masih berpotensi terjadi apabila tidak tersedia pemeriksaan tambahan.
-  - QR dinamis tidak sepenuhnya menghilangkan kemungkinan penyalahgunaan apabila mekanisme validasi lainnya lemah.
+**Respons yang diharapkan:** Sistem membagi permintaan melalui dua instance aplikasi. Cache digunakan untuk mengurangi akses berulang, sedangkan proses notifikasi dan rekap diproses melalui antrean.
 
-### QA-04: Kemudahan Modifikasi Aturan Presensi
+**Ukuran respons:** 95% permintaan memperoleh waktu respons kurang dari 2 detik.
 
-- **Sumber:** Kebutuhan pemeliharaan sistem dan kemungkinan perubahan kebijakan presensi di tingkat kampus atau program studi.
-- **Stimulus:** Terjadi perubahan aturan presensi, seperti ketentuan kehadiran, proses verifikasi, atau mekanisme pencatatan.
-- **Artefak:** Modul aturan presensi, layanan aplikasi, dan lapisan integrasi dengan platform akademik yang digunakan.
-- **Lingkungan:** Pengembangan dan pemeliharaan sistem dengan keterbatasan waktu dan sumber daya.
-- **Respons Arsitektur:**
-  - Aturan presensi dipisahkan menggunakan pola Strategy sehingga perubahan aturan dapat dilakukan pada bagian terkait tanpa mengubah seluruh logika aplikasi (ADR-001).
-  - Akses ke sistem eksternal dipisahkan melalui lapisan Adapter agar perubahan mekanisme integrasi tidak langsung memengaruhi logika utama aplikasi (ADR-001).
-  - Struktur modular monolith digunakan agar komponen aplikasi memiliki tanggung jawab yang lebih terorganisasi.
-- **Catatan Risiko:**
-  - Seluruh modul dalam pendekatan modular monolith tetap dikelola dan dirilis sebagai satu aplikasi.
-  - Perubahan pada bagian integrasi tetap memerlukan pengujian agar tidak mengganggu komunikasi dengan platform yang digunakan.
-  - Kemudahan perubahan bergantung pada penerapan pemisahan modul secara konsisten.
+**Keputusan arsitektur:** ADR-004: Replika Aplikasi, Cache, dan Antrean.
 
-## 3. Ringkasan Temuan Evaluasi
+**Analisis:** Berdasarkan wawancara R1 dan R4, mahasiswa mengalami perlambatan ketika banyak pengguna mengakses KALAM secara bersamaan. ADR-004 menawarkan pembagian beban melalui dua instance aplikasi dan load balancer. Penggunaan cache dan antrean juga membantu mengurangi pekerjaan yang harus diproses secara langsung oleh aplikasi.
 
-Berdasarkan analisis skenario QA-01 sampai QA-04, terdapat beberapa hal yang perlu diperhatikan dalam rancangan Layanan Presensi Kuliah:
+Namun, kemampuan memenuhi target tetap bergantung pada kapasitas database, jaringan, dan infrastruktur yang tersedia.
 
-1. **Performa:** Penggunaan load balancer, cache, dan antrean dapat membantu menangani peningkatan permintaan presensi pada awal perkuliahan. Namun, kapasitas infrastruktur tetap perlu diperhitungkan.
-2. **Keandalan:** Penggunaan ID permintaan unik dapat membantu mencegah pencatatan presensi ganda ketika terjadi pengiriman ulang akibat gangguan jaringan.
-3. **Keamanan:** Pembatasan hak akses, QR dinamis, geofencing, dan pencatatan aktivitas dapat membantu mengurangi risiko penyalahgunaan presensi.
-4. **Kemudahan Modifikasi:** Pola Strategy dan Adapter membantu memisahkan aturan presensi serta akses ke sistem eksternal sehingga perubahan lebih mudah dikelola.
+#### 3.2 QA-02: Keandalan (Reliability)
 
-## 4. Kesimpulan
+**Sumber kebutuhan:** Wawancara R3 dan R5 serta Activity Diagram Presensi Gambar 4.8.
 
-Analisis skenario Quality Attributes menunjukkan bahwa rancangan Layanan Presensi Kuliah telah mempertimbangkan aspek performa, keandalan, keamanan, dan kemudahan modifikasi melalui keputusan arsitektur yang telah ditetapkan dalam ADR-001 sampai ADR-004.
+**Stimulus:** Mahasiswa mengalami gangguan jaringan ketika melakukan pengiriman data presensi.
 
-Meskipun demikian, setiap strategi masih memiliki risiko yang perlu diperhatikan. Hasil analisis ini merupakan evaluasi terhadap rancangan arsitektur dan belum menjadi bukti bahwa seluruh atribut kualitas telah berhasil dipenuhi melalui pengujian aktual.
+**Lingkungan:** Kondisi jaringan tidak stabil atau terputus sementara ketika proses presensi berlangsung.
+
+**Artefak:** Modul presensi, penyimpanan sementara pada perangkat, mekanisme pengiriman ulang, dan database.
+
+**Respons yang diharapkan:** Berdasarkan Activity Diagram Gambar 4.8, ketika koneksi terganggu, data presensi disimpan sementara pada perangkat dan menunggu koneksi tersedia. Setelah koneksi kembali, sistem melanjutkan proses pengiriman dan melakukan pemeriksaan data yang sudah pernah tercatat.
+
+Setiap permintaan juga menggunakan ID unik sesuai ADR-003 agar pengiriman ulang tidak menghasilkan pencatatan ganda.
+
+**Ukuran respons:** Permintaan yang dikirim ulang tidak menghasilkan data presensi ganda. Data yang telah dikonfirmasi tetap konsisten.
+
+**Keputusan arsitektur:** ADR-003: QR Dinamis, Geofencing, dan Pengiriman Idempotent.
+
+**Analisis:** Wawancara R5 menunjukkan bahwa jaringan yang tidak stabil dapat menghambat proses presensi dan membutuhkan koreksi dosen. Sementara itu, wawancara R3 menunjukkan adanya ketidaksesuaian antara status kehadiran di kelas dan rekap.
+
+Activity Diagram Gambar 4.8 memperlihatkan alur penanganan gangguan koneksi, penyimpanan sementara, pemeriksaan data, dan verifikasi dosen. Mekanisme ID permintaan unik pada ADR-003 mendukung pencegahan pencatatan ganda.
+
+Namun, permintaan yang tertunda tetap harus mengikuti validasi sesi QR dan ketentuan verifikasi dosen apabila QR telah kedaluwarsa.
+
+#### 3.3 QA-03: Keamanan (Security)
+
+**Sumber kebutuhan:** Wawancara R2 dan R5 serta Activity Diagram Presensi Gambar 4.8.
+
+**Stimulus:** Pengguna mencoba melakukan presensi dengan QR yang tidak valid, lokasi di luar radius yang ditentukan, atau mengakses data yang tidak menjadi haknya.
+
+**Lingkungan:** Penggunaan sistem oleh mahasiswa, dosen, dan staf administrasi.
+
+**Artefak:** Modul autentikasi, otorisasi, validasi QR, geofencing, dan pencatatan audit.
+
+**Respons yang diharapkan:** Sistem memeriksa peran dan kepemilikan data melalui server. QR divalidasi berdasarkan masa berlaku, lokasi diperiksa berdasarkan radius yang ditentukan, dan setiap koreksi dicatat dalam jejak audit.
+
+**Ukuran respons:**
+- QR dinamis berlaku selama 5 detik.
+- Radius geofencing maksimal 15 meter.
+- Akses yang tidak sesuai hak pengguna ditolak.
+- Aktivitas koreksi dapat ditelusuri berdasarkan pelaku, waktu, dan alasan.
+
+**Keputusan arsitektur:** ADR-002: RBAC dan Jejak Audit serta ADR-003: QR Dinamis, Geofencing, dan Pengiriman Idempotent.
+
+**Analisis:** Wawancara R2 menunjukkan bahwa data kehadiran memiliki kepentingan administratif karena menentukan kelayakan UAS. Wawancara R5 menunjukkan bahwa dosen melakukan koreksi manual terhadap mahasiswa yang mengalami kendala presensi.
+
+ADR-002 memberikan pembatasan akses berdasarkan peran dan pencatatan aktivitas koreksi. ADR-003 mendukung validasi melalui QR dinamis dan geofencing.
+
+Activity Diagram Gambar 4.8 juga memperlihatkan pemeriksaan token, peserta kelas, waktu, dan lokasi sebelum presensi diproses.
+
+Namun, ketepatan GPS masih menjadi risiko karena lokasi perangkat dapat tidak akurat atau dimanipulasi.
+
+#### 3.4 QA-04: Kemudahan Pemeliharaan (Maintainability)
+
+**Sumber kebutuhan:** ADR-001 dan kebutuhan perubahan aturan presensi.
+
+**Stimulus:** Pengembang perlu mengubah aturan presensi sesuai kebutuhan atau kebijakan akademik.
+
+**Lingkungan:** Proses pengembangan dan pemeliharaan aplikasi.
+
+**Artefak:** Lapisan aplikasi, adapter SIAKAD, modul presensi, dan pola Strategy.
+
+**Respons yang diharapkan:** Sistem memisahkan aturan presensi menggunakan pola Strategy dan mengakses SIAKAD melalui adapter sehingga perubahan aturan atau integrasi dapat dilakukan tanpa mengubah keseluruhan aplikasi.
+
+**Ukuran respons:** Perubahan aturan dapat dilakukan pada bagian terkait dan tidak menyebabkan kegagalan pada modul lain yang tidak berkaitan.
+
+**Keputusan arsitektur:** ADR-001: Modular Monolith Berlapis dengan Adapter SIAKAD.
+
+**Analisis:** ADR-001 menggunakan arsitektur modular monolith berlapis untuk memisahkan tanggung jawab aplikasi. Adapter digunakan untuk mengisolasi akses ke SIAKAD, sedangkan pola Strategy digunakan untuk memisahkan aturan presensi.
+
+Pendekatan ini mendukung pemeliharaan dan perubahan kebijakan. Namun, batas tanggung jawab antarmodul harus tetap dijaga agar tidak menimbulkan ketergantungan yang berlebihan.
+
+### 4. Kesimpulan Analisis QA
+
+Berdasarkan empat skenario QA, lima ringkasan wawancara, dan keputusan ADR-001 sampai ADR-004, rancangan Layanan Presensi Kuliah telah mempertimbangkan kebutuhan kinerja, keandalan, keamanan, dan kemudahan pemeliharaan.
+
+ADR-001 mendukung modularitas dan integrasi SIAKAD. ADR-002 mendukung pembatasan hak akses dan pencatatan aktivitas. ADR-003 mendukung validasi serta keandalan proses presensi. ADR-004 mendukung pembagian beban aplikasi.
+
+Activity Diagram Presensi Gambar 4.8 memberikan gambaran alur penanganan koneksi, validasi data, dan verifikasi presensi.
+
+Meskipun demikian, pencapaian target kualitas belum dapat dipastikan karena pengujian langsung terhadap implementasi belum dilakukan.
