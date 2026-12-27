@@ -6,10 +6,10 @@ Pembagian tugas anggota kelompok dalam pengerjaan proyek Sistem Layanan Presensi
 
 | Nama | Akun GitHub | BAB / Teks Utama | Diagram | File Lain | Jumlah |
 |---|---|---|---|---|---:|
-| Putri Aulia Salsabila | `pauliasalsabila2-rgb` | Revisi kecil BAB 4 | Revisi 10 diagram | `wawancara-01`, `wawancara-03`, `wawancara-05` | 3 |
-| Annajhma Rasyid Sulaiman | `annajhmarasyid2005` | BAB 1 s.d. BAB 6 | 19 diagram | `ADR-001` s.d. `ADR-004`, `wawancara-02`, `wawancara-04` | 31 |
-| Deananda Hi. Muh Arfah | `13020240258-ux` | - | - | `A-ADR-lengkap`, `B-Bukti-Studi-Kasus`, `C-Pembagian-tugas` | 3 |
-| A. Syawalia Zakira Fitri | `syawaliacawwax-ctrl` | - | - | `analisis-skenario-qa`, `atam-walkthrough`, `rencana-verifikasi-qa` | 3 |
+| Putri Aulia Salsabila | `pauliasalsabila2-rgb` | BAB 4 | 10 diagram | `wawancara-01`, `wawancara-03`, `wawancara-05` | 3 |
+| Annajhma Rasyid Sulaiman | `annajhmarasyid2005` | BAB 1 dan BAB 2 | 19 diagram | `ADR-001` s.d. `ADR-004`, `wawancara-02`, `wawancara-04` | 31 |
+| Deananda Hi. Muh Arfah | `13020240258-ux` | BAB 3 | - | `A-ADR-lengkap`, `B-Bukti-Studi-Kasus`, `C-Pembagian-tugas` | 3 |
+| A. Syawalia Zakira Fitri | `syawaliacawwax-ctrl` | BAB 5 dan BAB 6 | - | `analisis-skenario-qa`, `atam-walkthrough`, `rencana-verifikasi-qa` | 3 |
 
 ## 2. Keterangan Pembagian Tugas
 
