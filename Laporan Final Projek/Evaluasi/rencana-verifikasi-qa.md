@@ -1,40 +1,35 @@
-
 # Rencana Verifikasi Quality Attribute (QA)
 
 ## 1. Pendahuluan
 
-Rencana verifikasi disusun untuk memastikan bahwa rancangan Layanan Presensi Kuliah memenuhi kebutuhan atribut kualitas yang telah ditentukan.
+Rencana verifikasi merupakan bagian dari evaluasi arsitektur perangkat lunak yang bertujuan menilai apakah rancangan Layanan Presensi Kuliah telah memenuhi kebutuhan pengguna dan kualitas sistem. Evaluasi difokuskan pada aspek kinerja, keamanan, keandalan, dan kemudahan pemeliharaan sistem.
 
-Verifikasi dilakukan melalui beberapa metode pengujian, seperti load testing, integration testing, security testing, dan pengujian pemeliharaan sistem.
+## 2. Rencana Verifikasi
 
-## 2. Rencana Pengujian
+| ID | Atribut Kualitas | Skenario Verifikasi | Kriteria Keberhasilan | Status |
+|---|---|---|---|---|
+| QA-01 | Performance | Mengamati respons sistem ketika banyak mahasiswa melakukan presensi pada awal perkuliahan. | Sistem mampu melayani beban hingga 3.000 pengguna bersamaan dengan 95% waktu respons di bawah 2 detik. | Belum diuji |
+| QA-02 | Reliability | Memeriksa perilaku sistem ketika koneksi internet terputus saat mahasiswa mengirim presensi. | Pengiriman ulang tidak menghasilkan presensi ganda dan data yang berhasil dikirim tetap tersimpan. | Belum diuji |
+| QA-03 | Security | Memeriksa pembatasan akses berdasarkan peran mahasiswa, dosen, dan admin serta pencatatan perubahan presensi. | Pengguna hanya dapat mengakses haknya dan setiap koreksi dapat ditelusuri. | Belum diuji |
+| QA-04 | Usability | Menilai kemudahan mahasiswa melakukan presensi dan memeriksa riwayat kehadiran melalui LMS KALAM. | Pengguna dapat memahami alur presensi dan memperoleh informasi status kehadiran dengan jelas. | Belum diuji |
+| QA-05 | Maintainability | Memeriksa kemudahan perubahan aturan presensi tanpa mengubah seluruh bagian aplikasi. | Perubahan aturan dapat dilakukan pada bagian terkait tanpa mengganggu modul lainnya. | Belum diuji |
 
-| ID | Target Penerimaan | Metode Pengujian | Status |
-|---|---|---|---|
-| QA-01 | Melayani hingga 3.000 pengguna bersamaan dengan target 95% waktu respons kurang dari 2 detik. | Load testing untuk mengukur waktu respons, penggunaan CPU, dan beban database. | Belum diuji |
-| QA-02 | Tidak terjadi data presensi ganda ketika permintaan dikirim ulang dan data tetap dapat ditelusuri. | Integration testing dengan simulasi jaringan terputus, retry, dan pemeriksaan ID permintaan. | Belum diuji |
-| QA-03 | QR kedaluwarsa dan akses tidak sah ditolak; validasi lokasi sesuai radius 15 meter. | Security testing dan pengujian validasi QR serta geofencing. | Belum diuji |
-| QA-04 | Perubahan aturan presensi tidak menyebabkan perubahan pada keseluruhan modul aplikasi. | Unit testing terhadap aturan presensi dan regression testing setelah perubahan. | Belum diuji |
+## 3. Metode Verifikasi
 
-## 3. Pengujian Tambahan
+1. **Performance Testing:** Mengukur waktu respons dan kemampuan sistem menangani akses mahasiswa secara bersamaan.
+2. **Reliability Testing:** Melakukan simulasi gangguan jaringan dan pengiriman ulang permintaan presensi.
+3. **Security Testing:** Memeriksa hak akses pengguna dan pencatatan aktivitas perubahan data.
+4. **Usability Testing:** Meminta calon pengguna mencoba alur presensi dan memberikan penilaian terhadap kemudahan penggunaan.
+5. **Maintainability Review:** Meninjau struktur modul dan pemisahan aturan presensi dalam rancangan arsitektur.
 
-| No. | Pengujian | Tujuan |
-|---|---|---|
-| 1 | Pengujian integrasi SIAKAD | Memastikan pertukaran data akademik berjalan sesuai kontrak adapter. |
-| 2 | Pengujian RBAC | Memastikan mahasiswa, dosen, dan admin hanya dapat mengakses fitur sesuai haknya. |
-| 3 | Pengujian audit | Memastikan setiap koreksi presensi mencatat pelaku, waktu, dan alasan perubahan. |
-| 4 | Pengujian antrean | Memastikan notifikasi dan rekap dapat diproses kembali ketika terjadi gangguan. |
-| 5 | Pengujian batas koreksi | Memastikan koreksi presensi hanya dapat dilakukan dalam batas waktu 7 hari. |
+## 4. Kriteria Evaluasi
 
-## 4. Kriteria Keputusan
-
-- Jika QA-01 tidak memenuhi target, dilakukan optimasi database, cache, dan pembagian beban aplikasi.
-- Jika QA-02 gagal, mekanisme retry dan pencegahan data ganda harus diperbaiki.
-- Jika QA-03 gagal, pemeriksaan hak akses, QR, dan validasi lokasi harus dievaluasi kembali.
-- Jika QA-04 gagal, pemisahan aturan presensi dan struktur modul perlu diperbaiki.
+- Kinerja sistem dibandingkan dengan target jumlah pengguna dan waktu respons.
+- Keandalan dinilai dari ketepatan penyimpanan data ketika terjadi gangguan jaringan.
+- Keamanan dinilai dari kesesuaian hak akses dan keterlacakan perubahan data.
+- Kemudahan penggunaan dinilai dari pengalaman mahasiswa dalam melakukan presensi.
+- Kemudahan pemeliharaan dinilai dari struktur dan pemisahan modul aplikasi.
 
 ## 5. Kesimpulan
 
-Rencana verifikasi ini menjadi pedoman untuk menguji kualitas Layanan Presensi Kuliah sebelum diterapkan. Setiap pengujian perlu menghasilkan bukti berupa laporan waktu respons, hasil validasi, catatan transaksi, dan dokumentasi pengujian.
-
-Seluruh skenario pengujian pada dokumen ini masih berstatus belum diuji. Target yang tercantum merupakan kriteria penerimaan yang direncanakan, bukan hasil pengujian aktual.
+Rencana verifikasi ini digunakan sebagai pedoman untuk mengevaluasi kualitas rancangan Layanan Presensi Kuliah yang terhubung dengan LMS KALAM. Setiap atribut kualitas memiliki skenario dan kriteria penilaian tersendiri. Seluruh pengujian masih perlu dilaksanakan untuk memperoleh bukti dan hasil evaluasi yang dapat dipertanggungjawabkan.
