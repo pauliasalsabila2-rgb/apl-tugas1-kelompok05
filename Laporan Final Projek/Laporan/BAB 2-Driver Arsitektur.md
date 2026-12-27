@@ -67,7 +67,6 @@ Nama atribut mengacu pada ISO/IEC 25010:2023 [3]. Skenario disusun dalam enam ba
 ### Utility Tree
 
 ![Gambar 2.1. Utility Tree Layanan Presensi Kuliah](../Diagram/utility.tree.drawio.png)
-**Gambar 2.1.** Utility tree. Format nilai: (kepentingan bisnis, kesulitan teknis); H = tinggi, M = sedang.
 
 **Tabel 2.2. Prioritas atribut kualitas**
 
