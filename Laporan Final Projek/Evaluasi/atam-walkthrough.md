@@ -80,4 +80,4 @@ Berdasarkan evaluasi ATAM, rancangan arsitektur Layanan Presensi Kuliah telah me
 
 ### 8. Keterbatasan Evaluasi
 
-Evaluasi ATAM dilakukan berdasarkan empat ADR, lima ringkasan wawancara, skenario QA, dan Activity Diagram Presensi Gambar 4.8. Evaluasi belum mencakup pengujian langsung, sehingga hasil pengukuran kinerja, keandalan, dan keamanan belum tersedia. Oleh karena itu, risiko dan trade-off yang ditemukan masih perlu diverifikasi pada tahap implementasi.
+Evaluasi ATAM dilakukan berdasarkan empat ADR, lima ringkasan wawancara, skenario QA, dan Activity Diagram Presensi Evaluasi belum mencakup pengujian langsung, sehingga hasil pengukuran kinerja, keandalan, dan keamanan belum tersedia. Oleh karena itu, risiko dan trade-off yang ditemukan masih perlu diverifikasi pada tahap implementasi.
