@@ -76,15 +76,7 @@ Berdasarkan hasil evaluasi, terdapat tiga hal yang perlu menjadi perhatian utama
 
 ### 7. Kesimpulan ATAM Walkthrough
 
-Berdasarkan walkthrough ATAM, rancangan arsitektur Layanan Presensi Kuliah telah mempertimbangkan kebutuhan kualitas sistem melalui empat keputusan ADR.
-
-ADR-001 mendukung modularitas dan pemeliharaan. ADR-002 mendukung keamanan data melalui RBAC dan jejak audit. ADR-003 mendukung keandalan serta validasi presensi. ADR-004 mendukung pembagian beban aplikasi dan pemrosesan terpisah.
-
-Hasil evaluasi menunjukkan adanya trade-off antara kinerja, keamanan, keandalan, dan kompleksitas pengelolaan sistem.
-
-Risiko utama yang ditemukan meliputi beban database, gangguan jaringan, ketepatan GPS, pengaturan hak akses, dan integrasi SIAKAD.
-
-Dengan demikian, rancangan dinilai telah memiliki pendekatan untuk menangani kebutuhan kualitas tersebut, tetapi pencapaian target masih memerlukan pembuktian melalui pengujian teknis.
+Berdasarkan evaluasi ATAM, rancangan arsitektur Layanan Presensi Kuliah telah mempertimbangkan aspek kinerja, keamanan, keandalan, dan pemeliharaan melalui empat keputusan ADR. Evaluasi juga menunjukkan adanya trade-off dan beberapa risiko, seperti beban database, gangguan jaringan, ketepatan GPS, serta integrasi SIAKAD. Pencapaian target kualitas masih perlu dibuktikan melalui pengujian teknis.
 
 ### 8. Keterbatasan Evaluasi
 
