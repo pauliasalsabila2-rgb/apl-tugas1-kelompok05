@@ -1,0 +1,80 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Halaman-1" id="th-WMhcUvvFQkEQ0WuQb">
+    <mxGraphModel dx="774" dy="451" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml\nskinparam shadowing false\ntitle Gambar 4.1. Diagram konteks\n\nleft to right direction\nactor Mahasiswa as M\nactor Dosen as D\nactor \&quot;Staf Akademik\&quot; as S\nrectangle \&quot;Layanan Presensi Kuliah\&quot; as SYS\nrectangle \&quot;SIAKAD UMI\&quot; as K\nM --&gt; SYS : presensi, ajukan koreksi\nD --&gt; SYS : kelola sesi, putuskan koreksi\nS --&gt; SYS : minta rekap\nSYS --&gt; K : baca mahasiswa, kelas, jadwal\n@enduml&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="U6pN88LXvwU1kOgiWlZ4-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="n_0" plantUmlBaseStyle="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;shadow=0;" plantUmlBaseValue="" id="U6pN88LXvwU1kOgiWlZ4-2">
+          <mxCell parent="U6pN88LXvwU1kOgiWlZ4-1" style="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;shadow=0;" vertex="1">
+            <mxGeometry height="54" width="40" x="30" y="67.95" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Mahasiswa" plantUmlId="cap_1" plantUmlBaseStyle="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=14;whiteSpace=wrap;part=1;" plantUmlBaseValue="Mahasiswa" id="U6pN88LXvwU1kOgiWlZ4-3">
+          <mxCell parent="U6pN88LXvwU1kOgiWlZ4-2" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=14;whiteSpace=wrap;part=1;" vertex="1">
+            <mxGeometry height="22" width="80" x="-20" y="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="n_2" plantUmlBaseStyle="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;shadow=0;" plantUmlBaseValue="" id="U6pN88LXvwU1kOgiWlZ4-4">
+          <mxCell parent="U6pN88LXvwU1kOgiWlZ4-1" style="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;shadow=0;" vertex="1">
+            <mxGeometry height="54" width="40" x="30" y="178.95" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Dosen" plantUmlId="cap_3" plantUmlBaseStyle="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=14;whiteSpace=wrap;part=1;" plantUmlBaseValue="Dosen" id="U6pN88LXvwU1kOgiWlZ4-5">
+          <mxCell parent="U6pN88LXvwU1kOgiWlZ4-4" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=14;whiteSpace=wrap;part=1;" vertex="1">
+            <mxGeometry height="22" width="45" x="-2.5" y="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="n_4" plantUmlBaseStyle="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;shadow=0;" plantUmlBaseValue="" id="U6pN88LXvwU1kOgiWlZ4-6">
+          <mxCell parent="U6pN88LXvwU1kOgiWlZ4-1" style="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;shadow=0;" vertex="1">
+            <mxGeometry height="54" width="40" x="30" y="289.95" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Staf Akademik" plantUmlId="cap_5" plantUmlBaseStyle="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=14;whiteSpace=wrap;part=1;" plantUmlBaseValue="Staf Akademik" id="U6pN88LXvwU1kOgiWlZ4-7">
+          <mxCell parent="U6pN88LXvwU1kOgiWlZ4-6" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=14;whiteSpace=wrap;part=1;" vertex="1">
+            <mxGeometry height="22" width="97" x="-28.5" y="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Layanan Presensi Kuliah" plantUmlId="n_6" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=14;shadow=0;" plantUmlBaseValue="Layanan Presensi Kuliah" id="U6pN88LXvwU1kOgiWlZ4-8">
+          <mxCell parent="U6pN88LXvwU1kOgiWlZ4-1" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=14;shadow=0;" vertex="1">
+            <mxGeometry height="49" width="201" x="339.5" y="192.45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="SIAKAD UMI" plantUmlId="n_7" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=14;shadow=0;" plantUmlBaseValue="SIAKAD UMI" id="U6pN88LXvwU1kOgiWlZ4-9">
+          <mxCell parent="U6pN88LXvwU1kOgiWlZ4-1" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=14;shadow=0;" vertex="1">
+            <mxGeometry height="49" width="111" x="792.5" y="192.45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="presensi, ajukan koreksi" plantUmlId="e_8" plantUmlBaseStyle="strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=classicThin;endFill=1;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="presensi, ajukan koreksi" id="U6pN88LXvwU1kOgiWlZ4-10">
+          <mxCell edge="1" parent="U6pN88LXvwU1kOgiWlZ4-1" source="U6pN88LXvwU1kOgiWlZ4-2" style="strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=classicThin;endFill=1;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="U6pN88LXvwU1kOgiWlZ4-8">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="kelola sesi, putuskan koreksi" plantUmlId="e_9" plantUmlBaseStyle="strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=classicThin;endFill=1;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="kelola sesi, putuskan koreksi" id="U6pN88LXvwU1kOgiWlZ4-11">
+          <mxCell edge="1" parent="U6pN88LXvwU1kOgiWlZ4-1" source="U6pN88LXvwU1kOgiWlZ4-4" style="strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=classicThin;endFill=1;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="U6pN88LXvwU1kOgiWlZ4-8">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="minta rekap" plantUmlId="e_10" plantUmlBaseStyle="strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=classicThin;endFill=1;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="minta rekap" id="U6pN88LXvwU1kOgiWlZ4-12">
+          <mxCell edge="1" parent="U6pN88LXvwU1kOgiWlZ4-1" source="U6pN88LXvwU1kOgiWlZ4-6" style="strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=classicThin;endFill=1;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="U6pN88LXvwU1kOgiWlZ4-8">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="baca mahasiswa, kelas, jadwal" plantUmlId="e_11" plantUmlBaseStyle="strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=classicThin;endFill=1;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="baca mahasiswa, kelas, jadwal" id="U6pN88LXvwU1kOgiWlZ4-13">
+          <mxCell edge="1" parent="U6pN88LXvwU1kOgiWlZ4-1" source="U6pN88LXvwU1kOgiWlZ4-8" style="strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=classicThin;endFill=1;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="U6pN88LXvwU1kOgiWlZ4-9">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Gambar 4.1. Diagram konteks" plantUmlId="title_12" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="Gambar 4.1. Diagram konteks" id="U6pN88LXvwU1kOgiWlZ4-14">
+          <mxCell parent="U6pN88LXvwU1kOgiWlZ4-1" style="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="24" width="234" x="335.5" y="30.000000000000004" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
